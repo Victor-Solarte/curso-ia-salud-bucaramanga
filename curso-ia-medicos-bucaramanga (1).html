@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Borrador — Curso IA Sector Salud · Cluster Bucaramanga</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=DM+Mono:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00897B;--teal-d:#005F56;--teal-l:#B2DFDB;--teal-p:#E0F2F1;--navy:#0F2744;--txt:#1C2B3A;--muted:#5A7080;--cream:#FAFAF7;--w:#FFFFFF;--bdr:#D4E8E5;--sh:0 4px 24px rgba(0,137,123,.10);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--txt);line-height:1.7;overflow-x:hidden;}
+
+.draft{background:#FEF3C7;border-bottom:2px solid #F59E0B;text-align:center;padding:.5rem 1rem;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:#92400E;text-transform:uppercase;}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(15,39,68,.97);backdrop-filter:blur(12px);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:2px solid var(--teal);}
+.nbrand{display:flex;align-items:center;gap:.65rem;}
+.nlogo{width:30px;height:30px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:800;color:#fff;font-size:.82rem;}
+.nbtext{font-family:'DM Mono',monospace;color:var(--teal-l);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;}
+.nlinks{display:flex;gap:.05rem;list-style:none;}
+.nlinks a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.68rem;padding:.25rem .5rem;border-radius:4px;transition:all .2s;font-family:'DM Mono',monospace;letter-spacing:.04em;}
+.nlinks a:hover{color:var(--teal-l);background:rgba(0,137,123,.15);}
+
+.hero{background:var(--navy);position:relative;overflow:hidden;padding:5rem 2rem 4.5rem;text-align:center;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 20% 60%,rgba(0,137,123,.20) 0%,transparent 70%),radial-gradient(ellipse 50% 80% at 80% 30%,rgba(0,95,86,.16) 0%,transparent 70%);pointer-events:none;}
+.ubadge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.45rem .9rem;margin-bottom:1.4rem;}
+.ubtext{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);line-height:1.35;}
+.hbadge{display:inline-block;background:rgba(0,137,123,.2);border:1px solid rgba(0,137,123,.5);color:var(--teal-l);font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;padding:.28rem .9rem;border-radius:20px;margin-bottom:1.5rem;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:1rem;letter-spacing:-.02em;}
+.hero h1 em{font-style:italic;color:var(--teal-l);font-weight:300;}
+.hsub{color:rgba(255,255,255,.65);font-size:.98rem;max-width:640px;margin:0 auto 2.2rem;font-weight:300;line-height:1.75;}
+.hstats{display:flex;justify-content:center;gap:2.2rem;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stn{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:800;color:var(--teal-l);line-height:1;}
+.stl{color:rgba(255,255,255,.5);font-size:.70rem;margin-top:.2rem;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;}
+
+.sw{padding:3.8rem 2rem;max-width:1100px;margin:0 auto;}
+.slabel{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem;}
+.stitle{font-family:'Fraunces',serif;font-size:clamp(1.55rem,3vw,2.1rem);font-weight:600;color:var(--navy);line-height:1.2;margin-bottom:.85rem;}
+.sintro{color:var(--muted);font-size:.94rem;max-width:740px;line-height:1.85;margin-bottom:2rem;}
+hr.div{border:none;border-top:1px solid var(--bdr);margin:0 2rem;}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;margin-top:1.7rem;}
+.card{background:var(--w);border:1px solid var(--bdr);border-radius:13px;padding:1.35rem;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh);}
+.cicon{font-size:1.65rem;margin-bottom:.75rem;display:block;}
+.card h4{font-family:'Fraunces',serif;font-size:.95rem;font-weight:600;color:var(--navy);margin-bottom:.38rem;}
+.card p{font-size:.83rem;color:var(--muted);line-height:1.65;}
+.ctag{display:inline-block;margin-top:.65rem;font-family:'DM Mono',monospace;font-size:.66rem;color:var(--teal);background:var(--teal-p);border:1px solid var(--teal-l);padding:.12rem .48rem;border-radius:20px;letter-spacing:.06em;}
+
+.notice{border-radius:11px;padding:1.1rem 1.4rem;margin-top:1.3rem;}
+.na{background:#FEF3C7;border:1px solid #FCD34D;}
+.nt{background:var(--teal-p);border:1px solid var(--teal-l);}
+.na p{font-size:.86rem;color:#78350F;line-height:1.75;}
+.nt p{font-size:.86rem;color:var(--teal-d);line-height:1.75;}
+
+.curva{background:var(--w);border:1px solid var(--bdr);border-radius:13px;padding:1.6rem;margin-top:1.5rem;overflow-x:auto;}
+.ctrack{display:flex;align-items:flex-end;min-width:580px;height:135px;}
+.cp{flex:1;display:flex;flex-direction:column;align-items:center;}
+.cb{width:100%;border-radius:5px 5px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.3rem;font-family:'DM Mono',monospace;font-size:.67rem;color:#fff;font-weight:500;}
+.b1{height:36px;background:linear-gradient(135deg,#26A69A,#00897B);}
+.b2{height:65px;background:linear-gradient(135deg,#00897B,#00796B);}
+.b3{height:92px;background:linear-gradient(135deg,#00796B,#00695C);}
+.b4{height:122px;background:linear-gradient(135deg,#00695C,#004D40);}
+.b5{height:106px;background:linear-gradient(135deg,#2E7D32,#1B5E20);}
+.clbl{text-align:center;font-size:.67rem;color:var(--muted);padding-top:.45rem;font-family:'DM Mono',monospace;line-height:1.4;}
+
+.modulo{background:var(--w);border:1px solid var(--bdr);border-radius:13px;margin-bottom:1.1rem;overflow:hidden;transition:box-shadow .2s;}
+.modulo:hover{box-shadow:var(--sh);}
+.mhdr{display:flex;align-items:center;gap:.9rem;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;}
+.mnum{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--teal);background:var(--teal-p);border:1px solid var(--teal-l);padding:.2rem .55rem;border-radius:20px;white-space:nowrap;letter-spacing:.08em;}
+.mtw{flex:1;}
+.mtitle{font-family:'Fraunces',serif;font-size:1.01rem;font-weight:600;color:var(--navy);}
+.mmeta{font-size:.73rem;color:var(--muted);font-family:'DM Mono',monospace;margin-top:.16rem;}
+.mchev{color:var(--teal);font-size:.9rem;transition:transform .3s;}
+.modulo.open .mchev{transform:rotate(180deg);}
+.mbody{display:none;padding:0 1.5rem 1.5rem;border-top:1px solid var(--bdr);}
+.modulo.open .mbody{display:block;}
+.mobj{background:var(--teal-p);border-left:3px solid var(--teal);border-radius:0 7px 7px 0;padding:.65rem .95rem;margin:1rem 0;font-size:.83rem;color:var(--teal-d);line-height:1.65;}
+
+.slist{display:flex;flex-direction:column;gap:.65rem;}
+.ses{background:var(--cream);border-radius:8px;border-left:3px solid var(--teal);}
+.shdr{display:flex;gap:.85rem;align-items:flex-start;padding:.8rem 1rem;cursor:pointer;}
+.stime{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--teal);white-space:nowrap;min-width:60px;margin-top:.1rem;}
+.stit{font-size:.87rem;font-weight:700;color:var(--navy);line-height:1.4;flex:1;}
+.schev{color:var(--teal);font-size:.78rem;transition:transform .25s;margin-left:auto;}
+.ses.open .schev{transform:rotate(180deg);}
+.sbody{display:none;padding:0 1rem .85rem 4.2rem;}
+.ses.open .sbody{display:block;}
+.db{background:var(--w);border:1px solid var(--bdr);border-radius:7px;padding:.75rem .95rem;margin-bottom:.45rem;font-size:.81rem;color:var(--muted);line-height:1.65;}
+.db strong{color:var(--navy);display:block;margin-bottom:.22rem;font-size:.83rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.45rem;}
+.tag{font-size:.66rem;padding:.12rem .42rem;border-radius:20px;font-family:'DM Mono',monospace;letter-spacing:.04em;font-weight:500;}
+.tt{background:#EEF2FF;color:#4338CA;}
+.tp{background:#ECFDF5;color:#059669;}
+.tto{background:#FFF7ED;color:#C2410C;}
+.te{background:#FEF2F2;color:#DC2626;}
+.tc{background:#F0F9FF;color:#0369A1;}
+.ta{background:#FAF5FF;color:#7C3AED;}
+
+.tsh{display:flex;align-items:center;gap:.9rem;margin:1.7rem 0 .85rem;padding-bottom:.5rem;border-bottom:2px solid var(--bdr);}
+.tsh h3{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;color:var(--navy);}
+.tsh span{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--teal);background:var(--teal-p);border:1px solid var(--teal-l);padding:.1rem .45rem;border-radius:20px;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:.95rem;margin-bottom:.75rem;}
+.tc2{background:var(--w);border:1px solid var(--bdr);border-radius:11px;padding:1.05rem;transition:transform .2s,box-shadow .2s;}
+.tc2:hover{transform:translateY(-3px);box-shadow:var(--sh);}
+.tt2{display:flex;align-items:center;gap:.65rem;margin-bottom:.55rem;}
+.tem{font-size:1.25rem;}
+.tn{font-weight:700;font-size:.88rem;color:var(--navy);}
+.tcat{font-family:'DM Mono',monospace;font-size:.63rem;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;}
+.tdesc{font-size:.80rem;color:var(--muted);line-height:1.6;}
+
+.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1.05rem;margin-top:1.7rem;}
+.ec2{background:var(--w);border:1px solid var(--bdr);border-radius:11px;padding:1.3rem;text-align:center;}
+.epct{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:800;color:var(--teal);line-height:1;}
+.elbl{font-weight:700;font-size:.84rem;color:var(--navy);margin:.38rem 0 .26rem;}
+.edesc{font-size:.79rem;color:var(--muted);line-height:1.55;}
+
+.etgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:1.05rem;margin-top:1.7rem;}
+.etcard{border-radius:11px;padding:1.25rem;border:1px solid transparent;}
+.danger{background:#FEF2F2;border-color:#FECACA;}
+.warning{background:#FFFBEB;border-color:#FDE68A;}
+.safe{background:#ECFDF5;border-color:#A7F3D0;}
+.info{background:#EFF6FF;border-color:#BFDBFE;}
+.etcard h4{font-family:'Fraunces',serif;font-size:.93rem;font-weight:600;color:var(--navy);margin-bottom:.52rem;}
+.etcard ul{list-style:none;padding:0;}
+.etcard ul li{font-size:.80rem;color:var(--muted);padding:.26rem 0;border-bottom:1px solid rgba(0,0,0,.05);line-height:1.55;}
+.etcard ul li:last-child{border-bottom:none;}
+
+.sched{width:100%;border-collapse:collapse;margin-top:1.7rem;background:var(--w);border-radius:11px;overflow:hidden;border:1px solid var(--bdr);}
+.sched th{background:var(--navy);color:#fff;padding:.75rem 1rem;text-align:left;font-size:.72rem;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;}
+.sched td{padding:.75rem 1rem;font-size:.83rem;border-bottom:1px solid var(--bdr);vertical-align:top;}
+.sched tr:last-child td{border-bottom:none;}
+.sched tr:nth-child(even) td{background:var(--cream);}
+.mb{display:inline-block;font-family:'DM Mono',monospace;font-size:.66rem;padding:.1rem .38rem;border-radius:4px;background:var(--teal-p);color:var(--teal-d);border:1px solid var(--teal-l);}
+.hb{font-weight:700;color:var(--teal-d);font-family:'DM Mono',monospace;font-size:.81rem;}
+.bal{display:flex;gap:.85rem;margin-top:1.2rem;flex-wrap:wrap;}
+.bi{background:var(--w);border:1px solid var(--bdr);border-radius:9px;padding:.85rem 1.1rem;text-align:center;flex:1;min-width:100px;}
+.bp{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:var(--teal);}
+.bl{font-size:.73rem;color:var(--muted);margin-top:.16rem;}
+
+.psec{background:var(--navy);position:relative;overflow:hidden;padding:4rem 2rem;}
+.psec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 50%,rgba(0,137,123,.18) 0%,transparent 70%);pointer-events:none;}
+.pinner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:2.8rem;align-items:center;}
+.pcard{background:rgba(255,255,255,.06);border:1px solid rgba(0,137,123,.35);border-radius:15px;padding:1.8rem;text-align:center;}
+.pav{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.8rem;font-weight:800;color:#fff;border:3px solid rgba(0,137,123,.5);}
+.pname{font-family:'Fraunces',serif;font-size:1.02rem;font-weight:600;color:#fff;line-height:1.3;margin-bottom:.26rem;}
+.pttl{font-size:.76rem;color:rgba(255,255,255,.55);font-family:'DM Mono',monospace;letter-spacing:.06em;line-height:1.5;}
+.ptags{display:flex;flex-wrap:wrap;gap:.32rem;justify-content:center;margin-top:.85rem;}
+.ptag{font-size:.66rem;padding:.16rem .46rem;border-radius:20px;font-family:'DM Mono',monospace;background:rgba(0,137,123,.2);border:1px solid rgba(0,137,123,.4);color:var(--teal-l);letter-spacing:.04em;}
+.ptxt .lp{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem;}
+.ptxt h2{font-family:'Fraunces',serif;font-size:clamp(1.35rem,2.5vw,1.85rem);font-weight:600;color:#fff;line-height:1.2;margin-bottom:.85rem;}
+.ptxt p{color:rgba(255,255,255,.65);font-size:.89rem;line-height:1.8;margin-bottom:.8rem;}
+.ptxt a{color:var(--teal-l);text-decoration:none;font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.06em;}
+.ptxt a:hover{text-decoration:underline;}
+
+footer{background:#0A1C30;color:rgba(255,255,255,.4);text-align:center;padding:1.6rem 2rem;font-size:.73rem;font-family:'DM Mono',monospace;letter-spacing:.06em;border-top:1px solid rgba(0,137,123,.3);}
+footer span{color:var(--teal-l);}
+
+@media(max-width:720px){nav{padding:0 1rem;}.nlinks{display:none;}.sw{padding:2.6rem 1.2rem;}.hero{padding:3rem 1.2rem 2.6rem;}.pinner{grid-template-columns:1fr;}.psec{padding:2.8rem 1.4rem;}.sbody{padding:0 .8rem .75rem 1rem;}}
+@media print{nav,.draft{display:none;}.mbody,.sbody{display:block!important;}}
+@keyframes fu{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.hero>*{animation:fu .6s ease both;}
+.hero .ubadge{animation-delay:.05s;}.hero .hbadge{animation-delay:.15s;}.hero h1{animation-delay:.25s;}.hero .hsub{animation-delay:.38s;}.hero .hstats{animation-delay:.5s;}
+</style>
+</head>
+<body>
+
+<div class="draft">&#9888;&nbsp;<strong>Documento borrador &mdash; para revisi&#243;n interna</strong>&nbsp;&middot;&nbsp;No distribuir sin autorizaci&#243;n del autor&nbsp;&middot;&nbsp;Junio 2026</div>
+
+<nav>
+  <div class="nbrand">
+    <div class="nlogo">U</div>
+    <div class="nbtext">UNAB &middot; Doctorado en Ingenier&#237;a<br>Curso IA &mdash; Cluster Salud BGA</div>
+  </div>
+  <ul class="nlinks">
+    <li><a href="#audiencia">Audiencia</a></li>
+    <li><a href="#pedagogia">Pedagog&#237;a</a></li>
+    <li><a href="#modulos">M&#243;dulos</a></li>
+    <li><a href="#herramientas">Herramientas</a></li>
+    <li><a href="#evaluacion">Evaluaci&#243;n</a></li>
+    <li><a href="#etica">&#201;tica</a></li>
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#perfil">Facilitador</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="ubadge">
+    <svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="6" fill="rgba(0,137,123,0.3)"/><text x="17" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="white">U</text></svg>
+    <div class="ubtext">Universidad Aut&#243;noma<br>de Bucaramanga &middot; UNAB</div>
+  </div>
+  <div class="hbadge">Cluster de Salud &middot; Bucaramanga, Colombia &middot; Propuesta Borrador</div>
+  <h1>Inteligencia Artificial<br><em>para el Sector Salud</em></h1>
+  <p class="hsub">Propuesta de curso intensivo de 25 horas para profesionales del sector salud &mdash; m&#233;dicos, personal cl&#237;nico y equipos administrativos &mdash; orientado a comprender, adoptar e implementar la IA de manera efectiva y responsable en sus contextos reales de pr&#225;ctica.</p>
+  <div class="hstats">
+    <div class="stat"><div class="stn">25h</div><div class="stl">Duraci&#243;n total</div></div>
+    <div class="stat"><div class="stn">5</div><div class="stl">M&#243;dulos</div></div>
+    <div class="stat"><div class="stn">70%</div><div class="stl">Pr&#225;ctica activa</div></div>
+    <div class="stat"><div class="stn">25+</div><div class="stl">Herramientas IA</div></div>
+    <div class="stat"><div class="stn">15+</div><div class="stl">Casos reales</div></div>
+  </div>
+</div>
+
+<hr class="div">
+<section id="audiencia"><div class="sw">
+<div class="slabel">&#191;Para qui&#233;n es este curso?</div>
+<h2 class="stitle">Perfiles del Cluster de Salud</h2>
+<p class="sintro">El Cluster de Salud de Bucaramanga re&#250;ne profesionales con roles y necesidades diversas. Este curso est&#225; dise&#241;ado para servir a todos ellos desde un curr&#237;culo unificado, con ejercicios y casos adaptados a cada perfil. La diversidad del grupo es, en s&#237; misma, una fortaleza pedag&#243;gica.</p>
+<div class="g2">
+<div class="card"><span class="cicon">&#129658;</span><h4>M&#233;dicos en pr&#225;ctica cl&#237;nica</h4><p>Profesionales en consulta ambulatoria, urgencias o medicina familiar que buscan IA para mejorar la b&#250;squeda de informaci&#243;n, la documentaci&#243;n y el aprendizaje continuo.</p><span class="ctag">Pr&#225;ctica cl&#237;nica</span></div>
+<div class="card"><span class="cicon">&#128203;</span><h4>M&#233;dicos en roles administrativos</h4><p>Coordinadores, directores cl&#237;nicos y m&#233;dicos con funciones de gesti&#243;n que necesitan IA para reportes, an&#225;lisis de indicadores y toma de decisiones basada en informaci&#243;n.</p><span class="ctag">Gesti&#243;n en salud</span></div>
+<div class="card"><span class="cicon">&#128105;&#8205;&#9877;&#65039;</span><h4>Personal de enfermer&#237;a y profesionales de salud</h4><p>Enfermeras, bacter&#243;logos, fisioterapeutas y otros profesionales del cluster que se benefician de la IA para documentaci&#243;n, educaci&#243;n del paciente y actualizaci&#243;n cient&#237;fica.</p><span class="ctag">Personal cl&#237;nico</span></div>
+<div class="card"><span class="cicon">&#127973;</span><h4>Equipos administrativos del sector salud</h4><p>Personal de administraci&#243;n, facturaci&#243;n, calidad y gesti&#243;n de citas que puede automatizar tareas repetitivas, mejorar comunicaciones y optimizar flujos con IA.</p><span class="ctag">Administraci&#243;n</span></div>
+</div>
+<div class="notice na"><p><strong>Enfoque integrador:</strong> Los grupos de trabajo se conformar&#225;n de forma mixta (cl&#237;nicos + administrativos) para enriquecer la perspectiva interdisciplinar. Los ejercicios pr&#225;cticos dispondr&#225;n de variantes para cada perfil, permitiendo que cada participante los adapte a su contexto real de trabajo.</p></div>
+</div></section>
+
+<hr class="div">
+<section id="pedagogia"><div class="sw">
+<div class="slabel">Fundamentos del dise&#241;o curricular</div>
+<h2 class="stitle">Filosof&#237;a Pedag&#243;gica</h2>
+<p class="sintro">El curso adopta un enfoque de <strong>aprendizaje activo</strong> fundamentado en el constructivismo (Vygotsky), el ciclo de aprendizaje experiencial de Kolb y el dise&#241;o curricular en espiral. Cada hora de teor&#237;a es inmediatamente seguida por pr&#225;ctica aplicada a contextos reales del sector salud.</p>
+<div class="g2">
+<div class="card"><div class="cicon">&#129504;</div><h4>Constructivismo activo</h4><p>El conocimiento se construye resolviendo problemas reales del trabajo del participante, no a trav&#233;s de escucha pasiva.</p></div>
+<div class="card"><div class="cicon">&#128260;</div><h4>Ciclo de Kolb</h4><p>Cada sesi&#243;n: experiencia concreta &#8594; reflexi&#243;n &#8594; conceptualizaci&#243;n &#8594; experimentaci&#243;n activa con herramientas IA en casos reales.</p></div>
+<div class="card"><div class="cicon">&#127959;&#65039;</div><h4>Curr&#237;culo en espiral</h4><p>Los conceptos se retoman con mayor profundidad en cada m&#243;dulo, conectando teor&#237;a con aplicaciones progresivamente m&#225;s complejas.</p></div>
+<div class="card"><div class="cicon">&#127919;</div><h4>Relevancia inmediata</h4><p>Cada herramienta se aterriza en escenarios reales: b&#250;squeda de informaci&#243;n, documentaci&#243;n, gesti&#243;n, comunicaci&#243;n institucional.</p></div>
+<div class="card"><div class="cicon">&#129309;</div><h4>Aprendizaje colaborativo</h4><p>Grupos mixtos (cl&#237;nicos + administrativos) de 3&#8211;4 personas para enriquecer perspectivas y simular entornos reales de trabajo en salud.</p></div>
+<div class="card"><div class="cicon">&#127891;</div><h4>Competencias, no memorizaci&#243;n</h4><p>El &#233;xito se mide por lo que el participante puede <em>hacer</em> con IA al finalizar el curso, no por lo que puede recordar.</p></div>
+</div>
+<div style="margin-top:2.4rem;">
+<div class="slabel">Progresi&#243;n dise&#241;ada</div>
+<h3 style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;color:var(--navy);margin-bottom:.4rem;">Curva de Aprendizaje del Curso</h3>
+<p style="font-size:.84rem;color:var(--muted);margin-bottom:.85rem;max-width:580px;">La complejidad t&#233;cnica y la autonom&#237;a del participante crecen de forma simult&#225;nea: de receptor de informaci&#243;n a dise&#241;ador de soluciones con IA.</p>
+<div class="curva">
+<div class="ctrack">
+<div class="cp"><div class="cb b1">M1</div><div class="clbl">M&#243;dulo 1<br>Alfabetizaci&#243;n<br>IA</div></div>
+<div class="cp"><div class="cb b2">M2</div><div class="clbl">M&#243;dulo 2<br>Prompts &amp;<br>Comunicaci&#243;n</div></div>
+<div class="cp"><div class="cb b3">M3</div><div class="clbl">M&#243;dulo 3<br>Herramientas<br>Especializadas</div></div>
+<div class="cp"><div class="cb b4">M4</div><div class="clbl">M&#243;dulo 4<br>Automatizaci&#243;n<br>&amp; Agentes</div></div>
+<div class="cp"><div class="cb b5">M5</div><div class="clbl">M&#243;dulo 5<br>IA Responsable<br>&amp; Cierre</div></div>
+</div>
+<p style="text-align:center;font-size:.70rem;color:var(--muted);margin-top:.65rem;font-family:'DM Mono',monospace;">Eje vertical: nivel de autonom&#237;a e implementaci&#243;n del participante</p>
+</div>
+</div>
+</div></section>
+
+<hr class="div">
+<section id="modulos"><div class="sw">
+<div class="slabel">Estructura curricular detallada</div>
+<h2 class="stitle">M&#243;dulos del Curso</h2>
+<p class="sintro">El curso se organiza en 5 m&#243;dulos con 25 horas totales. Distribuci&#243;n por sesi&#243;n: 30% teor&#237;a m&#237;nima necesaria &middot; 50% ejercicios pr&#225;cticos guiados &middot; 20% reflexi&#243;n y aplicaci&#243;n a casos del cluster. Clic en un m&#243;dulo para ver sus sesiones; clic en cada sesi&#243;n para ver el detalle completo.</p>
+
+<div class="modulo open">
+<div class="mhdr"><span class="mnum">M1 &middot; 4h</span><div class="mtw"><div class="mtitle">&#191;Qu&#233; es la IA? Fundamentos para el sector salud</div><div class="mmeta">4 sesiones de 1h &middot; Conceptual + demos en vivo &middot; Sin requisitos previos</div></div><span class="mchev">&#9660;</span></div>
+<div class="mbody">
+<div class="mobj"><strong>Objetivo:</strong> Que el participante comprenda qu&#233; es la IA, c&#243;mo funciona conceptualmente, qu&#233; tipos existen y cu&#225;les son sus limitaciones cr&#237;ticas en el sector salud. Al final puede identificar con precisi&#243;n cu&#225;ndo una herramienta IA es &#250;til y cu&#225;ndo no.</div>
+<div class="slist">
+<div class="ses"><div class="shdr"><span class="stime">S1 &middot; 1h</span><div class="stit">&#191;C&#243;mo piensan las m&#225;quinas? Anatom&#237;a de un modelo de lenguaje</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Teor&#237;a (20 min)</strong>Qu&#233; es un LLM. C&#243;mo aprende: datos, par&#225;metros, entrenamiento. Ventana de contexto. Diferencia entre IA generativa, IA de imagen e IA predictiva. Por qu&#233; la IA no &ldquo;sabe&rdquo; sino que &ldquo;predice el texto m&#225;s probable&rdquo;.</div><div class="db"><strong>Demo en vivo (20 min)</strong>Comparar la misma consulta en ChatGPT, Claude y Gemini. Observar diferencias en estilo, precisi&#243;n y extensi&#243;n. Debate: &#191;cu&#225;l prefieren y por qu&#233;?</div><div class="db"><strong>Ejercicio pr&#225;ctico (20 min)</strong>Cada participante hace 3 preguntas de su trabajo diario a su asistente IA. Comparte la m&#225;s sorprendente o m&#225;s decepcionante.</div><div class="tags"><span class="tag tt">Fundamentos LLM</span><span class="tag tp">Demo en vivo</span><span class="tag tto">ChatGPT &middot; Claude &middot; Gemini</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S2 &middot; 1h</span><div class="stit">Tipos de IA en salud: clasificaci&#243;n, predicci&#243;n, generaci&#243;n e imagen</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Teor&#237;a (20 min)</strong>IA discriminativa vs. generativa. Redes neuronales convolucionales en imagen m&#233;dica. ML supervisado en predicci&#243;n de riesgo. NLP para documentaci&#243;n y texto administrativo. IA conversacional para triaje y atenci&#243;n al paciente.</div><div class="db"><strong>Ejercicio grupal (25 min)</strong>Tarjetas de casos: cada grupo clasifica 8 herramientas o sistemas de IA (reales y ficticios) por tipo. Discusi&#243;n plenaria: correcciones y hallazgos.</div><div class="db"><strong>Cierre (15 min)</strong>&#191;Qu&#233; tipo de IA tiene mayor aplicabilidad inmediata para cada perfil? Mapa mental colectivo.</div><div class="tags"><span class="tag tt">Taxonom&#237;a IA</span><span class="tag tp">Ejercicio grupal</span><span class="tag tc">Salud + Administraci&#243;n</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S3 &middot; 1h</span><div class="stit">&#191;Por qu&#233; la IA genera informaci&#243;n incorrecta? Limitaciones cr&#237;ticas</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Teor&#237;a (15 min)</strong>Desinformaci&#243;n generativa: qu&#233; es y por qu&#233; ocurre. Sesgos algor&#237;tmicos por datos de entrenamiento. Desfase temporal. Limitaciones en espa&#241;ol y contexto latinoamericano.</div><div class="db"><strong>Taller &ldquo;Caza de errores&rdquo; (30 min)</strong>El facilitador presenta 5 respuestas de IA sobre temas de salud. Los grupos identifican errores, imprecisiones y afirmaciones no verificables. Discusi&#243;n: &#191;qu&#233; consecuencias tendr&#237;a usar esta informaci&#243;n sin verificar?</div><div class="db"><strong>Reflexi&#243;n (15 min)</strong>Protocolo personal de verificaci&#243;n: cada participante anota sus 3 reglas personales antes de usar un output de IA en su trabajo.</div><div class="tags"><span class="tag te">Seguridad</span><span class="tag tp">Caza de errores</span><span class="tag tt">Limitaciones</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S4 &middot; 1h</span><div class="stit">El panorama actual: principales modelos y el contexto colombiano</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Contenido (25 min)</strong>Comparativa de modelos l&#237;deres: ChatGPT, Claude, Gemini. Cu&#225;ndo usar cu&#225;l. Modelos especializados en salud: Med-PaLM, GatorTron, BioMedLM. Contexto colombiano: acceso, costos, idioma, regulaci&#243;n emergente. Herramientas gratuitas vs. de pago.</div><div class="db"><strong>Pr&#225;ctica comparativa (35 min)</strong>Cada grupo resuelve una pregunta de gesti&#243;n de informaci&#243;n en salud p&#250;blica con 2 modelos distintos. Comparan profundidad, fuentes y confiabilidad. Presentan en 2 minutos.</div><div class="tags"><span class="tag tto">ChatGPT &middot; Claude &middot; Gemini</span><span class="tag tp">Comparativa grupal</span><span class="tag tc">Contexto Colombia</span></div></div></div>
+</div></div></div>
+
+<div class="modulo">
+<div class="mhdr"><span class="mnum">M2 &middot; 5h</span><div class="mtw"><div class="mtitle">El arte de comunicarse con la IA: Prompts, Skills y Contexto</div><div class="mmeta">5 sesiones de 1h &middot; Alto componente pr&#225;ctico &middot; Biblioteca de prompts como entregable</div></div><span class="mchev">&#9660;</span></div>
+<div class="mbody">
+<div class="mobj"><strong>Objetivo:</strong> Que el participante domine las t&#233;cnicas de prompting para obtener respuestas de alta calidad en sus contextos cl&#237;nicos y administrativos. Entregable final: biblioteca personal de prompts reutilizables organizada en su herramienta de gesti&#243;n del conocimiento.</div>
+<div class="slist">
+<div class="ses"><div class="shdr"><span class="stime">S5 &middot; 1h</span><div class="stit">Anatom&#237;a de un buen prompt: el modelo CRAFT-GT aplicado a salud</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Teor&#237;a: CRAFT-GT (20 min)</strong>Contexto, Rol, Audiencia, Formato, Tarea, Goal, Tono. C&#243;mo cada elemento transforma la calidad de la respuesta. Comparativa visual: el mismo tema con y sin estructura CRAFT-GT.</div><div class="db"><strong>Taller de reescritura (25 min)</strong>5 prompts pobremente formulados (escenarios cl&#237;nicos y administrativos). Cada grupo los reescribe con CRAFT-GT y presenta el antes/despu&#233;s con retroalimentaci&#243;n del facilitador.</div><div class="db"><strong>Pr&#225;ctica libre (15 min)</strong>Cada participante formula un prompt para su necesidad m&#225;s urgente de informaci&#243;n en su trabajo actual y lo eval&#250;a con el grupo.</div><div class="tags"><span class="tag tt">CRAFT-GT</span><span class="tag tp">Taller reescritura</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S6 &middot; 1h</span><div class="stit">T&#233;cnicas avanzadas: zero-shot, few-shot, chain-of-thought y role prompting</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Las 4 t&#233;cnicas (25 min)</strong>Zero-shot: solicitar sin ejemplos. Few-shot: dar ejemplos del formato deseado. Chain-of-thought: pedir razonamiento paso a paso &mdash; ideal para s&#237;ntesis de informaci&#243;n compleja. Role prompting: &ldquo;Act&#250;a como coordinador de calidad hospitalaria con 15 a&#241;os de experiencia en Colombia&rdquo;.</div><div class="db"><strong>Ejercicio paralelo (35 min)</strong>Escenario A (perfil cl&#237;nico): &ldquo;Sintetiza la evidencia sobre el manejo de la HTA en adulto mayor.&rdquo; Escenario B (perfil administrativo): &ldquo;Dise&#241;a un plan de mejora para tiempos de espera en consulta externa.&rdquo; Cada grupo elige y aplica las 4 t&#233;cnicas. Comparten los outputs m&#225;s &#250;tiles.</div><div class="tags"><span class="tag tt">T&#233;cnicas avanzadas</span><span class="tag tp">Ejercicio paralelo</span><span class="tag tc">Casos del cluster</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S7 &middot; 1h</span><div class="stit">Custom Instructions, Proyectos y Gamma IA: configurar tu asistente y presentaciones IA</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Teor&#237;a y demo (20 min)</strong>Instrucciones personalizadas en ChatGPT. Proyectos en Claude: contexto persistente, subir documentos de referencia propios. GPTs personalizados. <strong>Gamma IA:</strong> generador de presentaciones profesionales completas desde un texto o prompt en menos de 60 segundos &mdash; ideal para informes gerenciales, sesiones educativas internas y comunicaciones del cluster.</div><div class="db"><strong>Taller de configuraci&#243;n (40 min)</strong>Cada participante configura su asistente IA (instrucciones de perfil, nivel de detalle, formato de output, contexto del cluster). En paralelo, un grupo configura y prueba Gamma IA generando una presentaci&#243;n de 5 diapositivas sobre una iniciativa del cluster. Presentaci&#243;n de resultados.</div><div class="tags"><span class="tag tto">Claude Projects &middot; GPTs</span><span class="tag ta">Gamma IA</span><span class="tag tp">Configuraci&#243;n guiada</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S8 &middot; 1h</span><div class="stit">Documentaci&#243;n y comunicaci&#243;n profesional con IA</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Casos de uso (15 min)</strong>IA para documentaci&#243;n y comunicaci&#243;n en salud: res&#250;menes de consulta desde dictado libre, instrucciones para pacientes en lenguaje sencillo, informes de gesti&#243;n, comunicaciones con aseguradoras y entes de control, actas de reuni&#243;n, correos institucionales.</div><div class="db"><strong>Taller de documentaci&#243;n (45 min)</strong>Ejercicio A (cl&#237;nico): generar un resumen de consulta y carta de referencia desde una vi&#241;eta cl&#237;nica ficticia. Ejercicio B (administrativo): generar un informe ejecutivo de indicadores y un correo de respuesta a una PQRS usando IA. Revisi&#243;n cruzada: &#191;qu&#233; cambiar&#237;an antes de usar este documento?</div><div class="tags"><span class="tag tp">Taller documentaci&#243;n</span><span class="tag tto">ChatGPT &middot; Claude</span><span class="tag tc">Cl&#237;nico + Administrativo</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S9 &middot; 1h</span><div class="stit">Biblioteca personal de prompts en Obsidian: el cerebro externo del profesional</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Introducci&#243;n a Obsidian como PKM (20 min)</strong>Qu&#233; es gesti&#243;n del conocimiento personal. Instalaci&#243;n y estructura b&#225;sica. Concepto de vault profesional: notas interconectadas, biblioteca de prompts, repositorio de referencias, protocolos propios. Demo: crear la estructura base.</div><div class="db"><strong>Entregable grupal (40 min)</strong>Cada grupo construye su biblioteca de 10 prompts (cl&#237;nicos + administrativos) en Obsidian, cubriendo: b&#250;squeda de informaci&#243;n, s&#237;ntesis de evidencia, documentaci&#243;n, comunicaci&#243;n institucional, gesti&#243;n de datos. Presentaci&#243;n de 3 minutos por grupo.</div><div class="tags"><span class="tag tto">Obsidian</span><span class="tag tp">Entregable</span><span class="tag ta">PKM profesional</span></div></div></div>
+</div></div></div>
+
+<div class="modulo">
+<div class="mhdr"><span class="mnum">M3 &middot; 7h</span><div class="mtw"><div class="mtitle">Herramientas IA especializadas: b&#250;squeda de informaci&#243;n, gesti&#243;n y aprendizaje</div><div class="mmeta">7 sesiones de 1h &middot; Ecosistema completo &middot; &#201;nfasis en b&#250;squeda de informaci&#243;n asertiva</div></div><span class="mchev">&#9660;</span></div>
+<div class="mbody">
+<div class="mobj"><strong>Objetivo:</strong> Que el participante domine el ecosistema de herramientas IA para el sector salud, diferenciando entre herramientas de b&#250;squeda y s&#237;ntesis de informaci&#243;n cient&#237;fica, soporte a la gesti&#243;n, aprendizaje y productividad. El &#233;nfasis central es <em>obtener informaci&#243;n asertiva y bien fundamentada</em> &mdash; no reemplazar el juicio profesional.</div>
+<div class="slist">
+<div class="ses"><div class="shdr"><span class="stime">S10 &middot; 1h</span><div class="stit">B&#250;squeda de informaci&#243;n asertiva: Consensus, Elicit, Perplexity y Semantic Scholar</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Marco conceptual (15 min)</strong>La IA como asistente de b&#250;squeda profunda y s&#237;ntesis &mdash; no como fuente de verdad aut&#243;noma. El profesional es quien valida e interpreta la informaci&#243;n obtenida. Diferencia entre herramientas de s&#237;ntesis de literatura (Consensus, Elicit) y b&#250;squeda general (Perplexity).</div><div class="db"><strong>Las 4 herramientas (20 min)</strong>Consensus: 250M+ art&#237;culos, Consensus Meter visual, Modo M&#233;dico. Elicit: extracci&#243;n estructurada de m&#250;ltiples papers, ideal para revisiones. Semantic Scholar: descubrimiento bibliogr&#225;fico con TLDRs IA y grafos de citaci&#243;n. Perplexity: b&#250;squeda r&#225;pida con citas en l&#237;nea.</div><div class="db"><strong>Pr&#225;ctica comparativa (25 min)</strong>Cada grupo resuelve una pregunta de gesti&#243;n de informaci&#243;n de salud p&#250;blica con dos herramientas distintas y compara calidad, fuentes y confiabilidad de la respuesta.</div><div class="tags"><span class="tag tto">Consensus &middot; Elicit &middot; Perplexity</span><span class="tag tp">Comparativa pr&#225;ctica</span><span class="tag tc">B&#250;squeda de informaci&#243;n</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S11 &middot; 1h</span><div class="stit">Consulta de referencias en salud: OpenEvidence, Glass Health y UpToDate Expert AI</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Distinci&#243;n cr&#237;tica (15 min)</strong>Herramientas de s&#237;ntesis de literatura &#8800; reemplazo del juicio profesional. Estas plataformas permiten acceder r&#225;pidamente a s&#237;ntesis de evidencia publicada y algoritmos de referencia &mdash; siempre como apoyo a la decisi&#243;n informada del profesional.</div><div class="db"><strong>Las herramientas (20 min)</strong>OpenEvidence: gratuito para profesionales de salud, s&#237;ntesis citada de revistas de alto impacto (NEJM, Lancet, JAMA). Glass Health: s&#237;ntesis de gu&#237;as de manejo y algoritmos de referencia. UpToDate Expert AI: IA integrada en la plataforma est&#225;ndar de referencia cl&#237;nica.</div><div class="db"><strong>Ejercicio (25 min)</strong>Cada grupo usa OpenEvidence para investigar un tema de su &#225;rea. Reflexi&#243;n: &#191;qu&#233; informaci&#243;n encontraron que no sab&#237;an? &#191;Qu&#233; verificar&#237;an adicionalmente antes de usar este insumo en su trabajo?</div><div class="tags"><span class="tag tto">OpenEvidence &middot; Glass Health</span><span class="tag te">Verificaci&#243;n profesional</span><span class="tag tc">Informaci&#243;n basada en evidencia</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S12 &middot; 1h</span><div class="stit">Gesti&#243;n del conocimiento avanzada: Obsidian con IA y NotebookLM</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Obsidian avanzado (25 min)</strong>Plugins IA: Smart Connections (conexiones entre notas), Copilot (consultas sobre el vault). Vault profesional: biblioteca de casos, protocolos propios, res&#250;menes de gu&#237;as. Ejercicio: a&#241;adir 5 notas interconectadas al vault de S9 usando contenido de las sesiones anteriores.</div><div class="db"><strong>NotebookLM de Google (25 min)</strong>Asistente IA sobre documentos propios: subir gu&#237;as, protocolos o art&#237;culos y hacer preguntas directamente sobre ellos. Audio Overview: convertir un documento t&#233;cnico en un podcast de resumen. Pr&#225;ctica guiada con un documento del cluster.</div><div class="db"><strong>S&#237;ntesis (10 min)</strong>&#191;Cu&#225;ndo usar Obsidian vs. NotebookLM vs. Claude Projects? El participante define cu&#225;l encaja mejor con su flujo de trabajo.</div><div class="tags"><span class="tag tto">Obsidian &middot; NotebookLM</span><span class="tag tp">Vault profesional</span><span class="tag ta">PKM avanzado</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S13 &middot; 1h</span><div class="stit">IA para escritura acad&#233;mica, cient&#237;fica y comunicaciones institucionales</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Flujo de trabajo con IA para escritura (20 min)</strong>Art&#237;culos cient&#237;ficos: outline &#8594; borrador &#8594; revisi&#243;n cr&#237;tica &#8594; edici&#243;n. Consensus + Elicit para fundamentar el marco te&#243;rico. Claude para escritura y edici&#243;n. <strong>Gamma IA</strong> para transformar un texto en presentaci&#243;n visual profesional en minutos. &#201;tica: autor&#237;a, transparencia, integridad en publicaciones (pol&#237;ticas ICMJE).</div><div class="db"><strong>Taller (30 min)</strong>Opci&#243;n A: abstract de un caso relevante de la pr&#225;ctica asistido por IA. Opci&#243;n B: informe ejecutivo de 1 p&#225;gina convertido en presentaci&#243;n de 5 slides con Gamma IA. Evaluaci&#243;n cruzada: &#191;qu&#233; revisar&#237;an antes de publicar o presentar?</div><div class="db"><strong>&#201;tica de la autor&#237;a (10 min)</strong>La IA como herramienta de apoyo, no como autor. Pol&#237;ticas de Nature, Lancet, NEJM sobre declaraci&#243;n de uso de IA.</div><div class="tags"><span class="tag tto">Claude &middot; Consensus &middot; Gamma IA</span><span class="tag tp">Taller escritura</span><span class="tag te">Integridad acad&#233;mica</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S14 &middot; 1h</span><div class="stit">IA para gesti&#243;n administrativa en salud: reportes, indicadores y comunicaci&#243;n</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Casos de uso (20 min)</strong>IA en gesti&#243;n de salud: s&#237;ntesis de indicadores, informes de gesti&#243;n autom&#225;ticos, an&#225;lisis de comentarios de pacientes/PQRS, respuestas tipo a preguntas frecuentes, comunicaciones a aseguradoras y entes de control. Herramientas emergentes: Sully.ai (agentes IA administrativos en salud), automatizaci&#243;n de facturaci&#243;n y autorizaciones previas.</div><div class="db"><strong>Taller &ldquo;Informe ejecutivo express&rdquo; (40 min)</strong>El grupo transforma una tabla de datos crudos de consulta en un informe ejecutivo de 1 p&#225;gina usando ChatGPT o Claude. &#191;Cu&#225;nto tardaron? &#191;Cu&#225;nto habr&#237;an tardado sin IA? &#191;Qu&#233; riesgos identifican en los datos generados?</div><div class="tags"><span class="tag tto">ChatGPT &middot; Claude</span><span class="tag tp">Informe ejecutivo</span><span class="tag tc">Administraci&#243;n en salud</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S15 &middot; 1h</span><div class="stit">IA para imagen, voz y multimodalidad: &#191;qu&#233; es posible hoy en salud?</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Estado del arte (25 min)</strong>IA para imagen m&#233;dica especializada: Viz.ai (ACV), PathAI (patolog&#237;a, aprobaci&#243;n FDA 2025). Scribes ambientales: Nuance DAX, Suki, Nabla &mdash; sistemas que escuchan la consulta y generan documentaci&#243;n cl&#237;nica autom&#225;ticamente, con evidencia de reducci&#243;n de carga administrativa. Uso de GPT-4o y Claude multimodal para interpretar im&#225;genes de referencia, infograf&#237;as y tablas de datos.</div><div class="db"><strong>Demo y reflexi&#243;n (25 min)</strong>Demo: an&#225;lisis de una imagen de referencia (infograf&#237;a de salud p&#250;blica, tabla de datos) con Claude o GPT-4o. Diferencia entre herramientas certificadas para uso en salud vs. modelos generales. Implicaciones de responsabilidad profesional.</div><div class="db"><strong>Scribes y documentaci&#243;n por voz (10 min)</strong>Demo de transcripci&#243;n IA: el profesional habla, la IA genera el documento. C&#243;mo puede reducir la carga sin comprometer calidad.</div><div class="tags"><span class="tag tto">GPT-4o &middot; Claude &middot; Nuance DAX</span><span class="tag tp">Demo en vivo</span><span class="tag te">Responsabilidad profesional</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S16 &middot; 1h</span><div class="stit">IA para aprendizaje continuo: Anki IA, NotebookLM Audio y simulaci&#243;n de casos</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Herramientas de aprendizaje activo (25 min)</strong>Generaci&#243;n autom&#225;tica de tarjetas Anki desde art&#237;culos, res&#250;menes o gu&#237;as. NotebookLM Audio Overview: convertir un documento t&#233;cnico en podcast de resumen para escuchar en el trayecto. iatroX para preguntas de actualizaci&#243;n con retroalimentaci&#243;n y repetici&#243;n espaciada. IA como tutor adaptativo para CPD.</div><div class="db"><strong>Taller pr&#225;ctico (25 min)</strong>Cada participante selecciona un art&#237;culo reciente de su &#225;rea y: (A) sube el PDF a NotebookLM y genera un audio resumen, o (B) genera 10 preguntas tipo quiz con Claude. Reflexi&#243;n: &#191;c&#243;mo integrar&#237;a estas herramientas en su rutina semanal de actualizaci&#243;n?</div><div class="db"><strong>Cierre: plan CPD con IA (10 min)</strong>Dise&#241;o de un plan m&#237;nimo de 30 min semanales con IA para mantenerse actualizado. Cada participante escribe su propuesta personal.</div><div class="tags"><span class="tag tto">Anki &middot; NotebookLM &middot; iatroX</span><span class="tag tp">Taller quiz</span><span class="tag tc">Aprendizaje continuo</span></div></div></div>
+</div></div></div>
+
+<div class="modulo">
+<div class="mhdr"><span class="mnum">M4 &middot; 6h</span><div class="mtw"><div class="mtitle">Automatizaci&#243;n, Agentes y el Profesional de Salud como Arquitecto de Flujos IA</div><div class="mmeta">6 sesiones de 1h &middot; Nivel avanzado &middot; Pr&#225;ctica intensiva &middot; Hackathon final</div></div><span class="mchev">&#9660;</span></div>
+<div class="mbody">
+<div class="mobj"><strong>Objetivo:</strong> Que el participante pase de usuario pasivo a arquitecto activo de soluciones con IA. Se trabajan automatizaciones sin c&#243;digo y con herramientas asistidas para resolver necesidades reales del cluster. El hackathon integra todo lo aprendido en una propuesta concreta e implementable.</div>
+<div class="slist">
+<div class="ses"><div class="shdr"><span class="stime">S17 &middot; 1h</span><div class="stit">&#191;Qu&#233; es un agente IA? Proyectos, tareas multi-paso y flujos inteligentes</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Concepto de agente (20 min)</strong>Un agente IA puede planificar pasos, usar herramientas externas y ejecutar secuencias de tareas complejas de forma aut&#243;noma. Proyectos en Claude: contexto persistente, documentos de referencia propios. GPTs especializados. MCP (Model Context Protocol): conectar Claude con herramientas externas.</div><div class="db"><strong>Pr&#225;ctica (40 min)</strong>Cada participante crea un Proyecto en Claude para su rol: sube 2&#8211;3 documentos de referencia relevantes y configura las instrucciones del proyecto. Hace 5 consultas y eval&#250;a la diferencia de calidad vs. una sesi&#243;n sin contexto.</div><div class="tags"><span class="tag ta">Agentes IA</span><span class="tag tto">Claude Projects &middot; GPTs</span><span class="tag tp">Configuraci&#243;n de agente</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S18 &middot; 1h</span><div class="stit">Claude Code y ChatGPT Advanced Data Analysis: automatizaci&#243;n sin saber programar</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Introducci&#243;n (20 min)</strong>Claude Code y ChatGPT Advanced Data Analysis (Codex): el participante describe el problema en lenguaje natural y la IA escribe y ejecuta el c&#243;digo. No es necesario saber programar. Casos de uso: procesar datos de consulta, generar gr&#225;ficas de indicadores, categorizar motivos de atenci&#243;n, automatizar tablas de reporte.</div><div class="db"><strong>Taller pr&#225;ctico (40 min)</strong>El grupo recibe datos anonimizados de consulta (fecha, servicio, tiempo de espera, satisfacci&#243;n). Usando ChatGPT Advanced Data Analysis o Claude generan: estad&#237;sticas descriptivas, gr&#225;fica de tendencia y categorizaci&#243;n de motivos m&#225;s frecuentes. Discusi&#243;n: &#191;cu&#225;nto tardaban con Excel? &#191;Qu&#233; limitaciones identifican?</div><div class="tags"><span class="tag tto">Claude Code &middot; Codex</span><span class="tag ta">An&#225;lisis de datos</span><span class="tag tp">Script real</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S19 &middot; 1h</span><div class="stit">Cowork de Claude: automatizaci&#243;n de tareas de escritorio sin programar</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Cowork de Claude (30 min)</strong>Herramienta de Anthropic para automatizar tareas de escritorio en lenguaje natural. Casos de uso para el cluster: organizar archivos de reportes por fecha y servicio, extraer tablas de m&#250;ltiples PDFs, consolidar datos de varios documentos en un resumen unificado. Demo en vivo.</div><div class="db"><strong>L&#237;mites y reflexi&#243;n (15 min)</strong>&#191;Cu&#225;ndo usar Cowork vs. Claude Code vs. un GPT personalizado? Consideraciones de privacidad: qu&#233; archivos NO deben procesarse con herramientas en la nube.</div><div class="db"><strong>Pr&#225;ctica (15 min)</strong>Cada grupo propone 1 proceso de gesti&#243;n de archivos de su trabajo cotidiano que podr&#237;a automatizarse. Discusi&#243;n de viabilidad y riesgos.</div><div class="tags"><span class="tag tto">Cowork &middot; Claude</span><span class="tag ta">Automatizaci&#243;n escritorio</span><span class="tag te">Privacidad datos</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S20 &middot; 1h</span><div class="stit">Dise&#241;o de flujos de trabajo IA para el cluster: automatizaciones sin c&#243;digo</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Principios de dise&#241;o de flujos (20 min)</strong>C&#243;mo mapear un proceso actual e identificar los pasos que puede mejorar la IA. Flujos frecuentes en el cluster susceptibles de mejora: triaje de correos administrativos, generaci&#243;n de agendas y actas, s&#237;ntesis semanal de indicadores, respuestas tipo a PQRS frecuentes, consolidaci&#243;n de informes de m&#250;ltiples servicios.</div><div class="db"><strong>Taller de dise&#241;o (40 min)</strong>Cada grupo selecciona un proceso real del cluster, lo mapea en sus pasos actuales, identifica cu&#225;les puede mejorar la IA y dise&#241;a el flujo mejorado. Entrega: diagrama simple + descripci&#243;n del rol de la IA + herramientas seleccionadas. Este ejercicio alimenta directamente el Hackathon de S22.</div><div class="tags"><span class="tag ta">Dise&#241;o de flujos</span><span class="tag tp">Mapeo de procesos</span><span class="tag tc">Cluster Bucaramanga</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S21 &middot; 1h</span><div class="stit">Deep Research y s&#237;ntesis de inteligencia en salud: informaci&#243;n multifuente</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Deep Research en ChatGPT y Claude (20 min)</strong>Funci&#243;n de investigaci&#243;n profunda: combina b&#250;squeda web, s&#237;ntesis de m&#250;ltiples fuentes y generaci&#243;n de informes estructurados. Casos en salud: estado de la telemedicina en Colombia, s&#237;ntesis de gu&#237;as internacionales vs. MinSalud, mejores pr&#225;cticas en gesti&#243;n de listas de espera.</div><div class="db"><strong>Taller &ldquo;Brief de informaci&#243;n express&rdquo; (40 min)</strong>Cada grupo recibe una pregunta compleja de gesti&#243;n de informaci&#243;n del sector salud. Usando Deep Research + Consensus + Elicit, construyen un brief de informaci&#243;n de 2 p&#225;ginas con hallazgos, fuentes y recomendaciones. Presentaci&#243;n de 4 minutos por grupo.</div><div class="tags"><span class="tag tto">Deep Research &middot; Consensus &middot; Elicit</span><span class="tag tp">Brief de informaci&#243;n</span><span class="tag tc">Salud p&#250;blica</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S22 &middot; 1h</span><div class="stit">Hackathon: cada grupo dise&#241;a una soluci&#243;n IA para el cluster</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Din&#225;mica del hackathon (60 min)</strong>Cada grupo presenta su propuesta de soluci&#243;n IA para el Cluster (6 min + 2 min Q&amp;A): (1) Problema identificado, (2) Soluci&#243;n IA propuesta y herramientas, (3) Flujo de implementaci&#243;n, (4) Impacto esperado en eficiencia, calidad o experiencia del usuario, (5) Riesgos y l&#237;mites &#233;ticos identificados, (6) Pr&#243;ximos 30 d&#237;as de implementaci&#243;n. El facilitador y el grupo votan la propuesta m&#225;s innovadora y la m&#225;s implementable de forma inmediata.</div><div class="tags"><span class="tag tp">Hackathon</span><span class="tag tc">Cluster Bucaramanga</span><span class="tag ta">Propuesta real</span><span class="tag te">L&#237;mites &#233;ticos</span></div></div></div>
+</div></div></div>
+
+<div class="modulo">
+<div class="mhdr"><span class="mnum">M5 &middot; 3h</span><div class="mtw"><div class="mtitle">IA Responsable: L&#237;mites &#201;ticos, Marco Legal y el Profesional de Salud del Futuro</div><div class="mmeta">3 sesiones de 1h &middot; Reflexi&#243;n cr&#237;tica colectiva &middot; Compromisos de implementaci&#243;n</div></div><span class="mchev">&#9660;</span></div>
+<div class="mbody">
+<div class="mobj"><strong>Objetivo:</strong> Que el participante desarrolle un marco propio para el uso responsable de la IA en su pr&#225;ctica, fundamentado en principios &#233;ticos y en el marco legal colombiano. Este m&#243;dulo es la s&#237;ntesis reflexiva de todo el curso. El participante finaliza con compromisos concretos de implementaci&#243;n.</div>
+<div class="slist">
+<div class="ses"><div class="shdr"><span class="stime">S23 &middot; 1h</span><div class="stit">Sesgos algor&#237;tmicos, equidad en salud y desinformaci&#243;n generativa</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Sesgos y equidad (25 min)</strong>C&#243;mo los sesgos en datos de entrenamiento amplifican desigualdades en el sistema de salud. Caso documentado: algoritmo subperform&#243; en mujeres y en poblaciones afrodescendientes. Subrepresentaci&#243;n de poblaciones latinoamericanas: implicaciones para Colombia. El riesgo de la equidad algor&#237;tmica en salud.</div><div class="db"><strong>Desinformaci&#243;n generativa en salud (20 min)</strong>El modelo genera informaci&#243;n incorrecta con apariencia de autoridad. Casos documentados en literatura. T&#233;cnicas para reducir el riesgo: b&#250;squeda aumentada (RAG), chain-of-thought, verificaci&#243;n cruzada con fuentes primarias.</div><div class="db"><strong>Debate estructurado (15 min)</strong>Caso: implementaci&#243;n de IA en un servicio del cluster con beneficios claros y riesgos de sesgo identificados. Cada grupo argumenta a favor o en contra. S&#237;ntesis colectiva.</div><div class="tags"><span class="tag te">Sesgos algor&#237;tmicos</span><span class="tag tc">Equidad en salud</span><span class="tag tp">Debate estructurado</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S24 &middot; 1h</span><div class="stit">Privacidad del paciente, HABEAS DATA y responsabilidad del profesional que usa IA</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>Marco legal colombiano (25 min)</strong>Ley 1581/2012: protecci&#243;n de datos personales (habeas data) &mdash; aplicaci&#243;n al manejo de informaci&#243;n de pacientes. Ley 23/1981: el profesional responde por sus decisiones, con o sin IA. Resoluciones MPS sobre historia cl&#237;nica electr&#243;nica. &#191;Qu&#233; ocurre cuando un profesional usa ChatGPT con datos identificables? Referencia: EU AI Act y clasificaci&#243;n de riesgo de IA en salud.</div><div class="db"><strong>Protocolo pr&#225;ctico de privacidad (20 min)</strong>Gu&#237;a de anonimizaci&#243;n antes de usar herramientas IA en la nube. Qu&#233; s&#237;, qu&#233; no y c&#243;mo. Herramientas con compromisos de privacidad para el sector salud (Claude for Healthcare, ChatGPT Empresas con BAA). Configuraci&#243;n de privacidad en las herramientas del curso.</div><div class="db"><strong>Dilemas &#233;ticos con votaci&#243;n (15 min)</strong>3 escenarios hipot&#233;ticos. El grupo vota y discute su postura. El facilitador sintetiza los principios &#233;ticos involucrados.</div><div class="tags"><span class="tag te">Marco legal Colombia</span><span class="tag tc">Privacidad &middot; Habeas Data</span><span class="tag tp">Dilemas &#233;ticos</span></div></div></div>
+
+<div class="ses"><div class="shdr"><span class="stime">S25 &middot; 1h</span><div class="stit">El profesional de salud del futuro y compromisos de implementaci&#243;n</div><span class="schev">&#9660;</span></div>
+<div class="sbody"><div class="db"><strong>S&#237;ntesis y visi&#243;n de futuro (20 min)</strong>Qu&#233; cambia y qu&#233; no en la atenci&#243;n en salud con IA. La IA como amplificador del juicio profesional &mdash; no reemplazo de la experiencia, la empat&#237;a ni la responsabilidad. Tendencias pr&#243;ximas: agentes IA aut&#243;nomos en administraci&#243;n hospitalaria, modelos de lenguaje m&#233;dico en espa&#241;ol, IA en salud preventiva y gesti&#243;n de cr&#243;nicas, expansi&#243;n de scribes ambientales.</div><div class="db"><strong>Carta de Compromiso IA (30 min)</strong>Cada participante redacta y firma su carta con: (1) 3 herramientas a implementar en los pr&#243;ximos 30 d&#237;as, (2) 1 proceso a mejorar con IA, (3) 1 l&#237;mite &#233;tico que se compromete a respetar, (4) 1 persona del cluster a quien transferir&#225; el conocimiento. Las cartas se comparten voluntariamente en plenaria y se conservan como referencia para el seguimiento a 90 d&#237;as.</div><div class="db"><strong>Evaluaci&#243;n y cierre (10 min)</strong>Test de alfabetizaci&#243;n IA post-curso. Encuesta de satisfacci&#243;n. Anuncio del seguimiento a 90 d&#237;as. Reconocimiento de grupos y propuestas destacadas.</div><div class="tags"><span class="tag te">Futuro IA en salud</span><span class="tag tt">Visi&#243;n estrat&#233;gica</span><span class="tag tp">Compromiso personal</span></div></div></div>
+</div></div></div>
+
+</div></section>
+
+<hr class="div">
+<section id="herramientas"><div class="sw">
+<div class="slabel">Ecosistema tecnol&#243;gico</div>
+<h2 class="stitle">Herramientas IA del Curso</h2>
+<p class="sintro">Selecci&#243;n fundamentada en accesibilidad (disponibles en Colombia), impacto demostrado en contextos de salud, curva de aprendizaje apropiada y cobertura de los distintos perfiles del cluster. Todas se trabajan en ejercicios pr&#225;cticos. Organizadas en 5 categor&#237;as funcionales.</p>
+<div class="tsh"><h3>Asistentes IA generales</h3><span>Base del curso</span></div>
+<div class="tgrid">
+<div class="tc2"><div class="tt2"><span class="tem">&#129302;</span><div><div class="tn">Claude (Anthropic)</div><div class="tcat">Asistente &middot; Proyectos &middot; Code &middot; Cowork</div></div></div><p class="tdesc">Modelo de referencia del curso. Destaca en razonamiento complejo, documentaci&#243;n extensa y proyectos con contexto persistente. Claude Code para automatizaci&#243;n asistida. Cowork para tareas de escritorio.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#128172;</span><div><div class="tn">ChatGPT (OpenAI)</div><div class="tcat">Asistente &middot; GPTs &middot; Codex &middot; Deep Research</div></div></div><p class="tdesc">El modelo m&#225;s adoptado globalmente. GPTs personalizados, Deep Research para s&#237;ntesis profunda, Advanced Data Analysis para procesamiento de datos y reportes autom&#225;ticos.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#127760;</span><div><div class="tn">Gemini (Google)</div><div class="tcat">Asistente &middot; Google Workspace</div></div></div><p class="tdesc">Integraci&#243;n nativa con Google Docs, Drive y Gmail. &#218;til para equipos en el ecosistema Google. Capacidades multimodales y b&#250;squeda en tiempo real.</p></div>
+</div>
+<div class="tsh"><h3>B&#250;squeda y s&#237;ntesis de informaci&#243;n cient&#237;fica</h3><span>&#201;nfasis M3</span></div>
+<div class="tgrid">
+<div class="tc2"><div class="tt2"><span class="tem">&#128300;</span><div><div class="tn">Consensus</div><div class="tcat">Evidencia cient&#237;fica</div></div></div><p class="tdesc">250M+ art&#237;culos, Consensus Meter visual, Modo M&#233;dico especializado. Ideal para preguntas de evidencia ("&#191;Existe soporte para X?").</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#128218;</span><div><div class="tn">Elicit</div><div class="tcat">Revisiones sistem&#225;ticas</div></div></div><p class="tdesc">Extracci&#243;n estructurada de m&#250;ltiples papers. El mejor para revisiones sistem&#225;ticas y construcci&#243;n de marcos te&#243;ricos.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#128269;</span><div><div class="tn">Perplexity AI</div><div class="tcat">B&#250;squeda con citas</div></div></div><p class="tdesc">Motor de b&#250;squeda IA con citaciones en l&#237;nea. R&#225;pido para preguntas generales con verificaci&#243;n de fuentes.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#128214;</span><div><div class="tn">OpenEvidence</div><div class="tcat">Informaci&#243;n cl&#237;nica citada</div></div></div><p class="tdesc">Acceso gratuito para profesionales de salud. S&#237;ntesis de NEJM, Lancet, JAMA. Respuestas fundamentadas y citadas.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#129658;</span><div><div class="tn">Glass Health</div><div class="tcat">Gu&#237;as y algoritmos de referencia</div></div></div><p class="tdesc">S&#237;ntesis de gu&#237;as de manejo y algoritmos de referencia. Dise&#241;ado para profesionales de salud con &#233;nfasis en verificaci&#243;n profesional.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#127891;</span><div><div class="tn">Semantic Scholar</div><div class="tcat">Descubrimiento bibliogr&#225;fico</div></div></div><p class="tdesc">Motor de descubrimiento con TLDRs IA y grafos de citaci&#243;n. 200M+ papers. Gratuito y potente.</p></div>
+</div>
+<div class="tsh"><h3>Gesti&#243;n del conocimiento y productividad</h3><span>Organizaci&#243;n y eficiencia</span></div>
+<div class="tgrid">
+<div class="tc2"><div class="tt2"><span class="tem">&#128450;&#65039;</span><div><div class="tn">Obsidian + IA</div><div class="tcat">PKM personal</div></div></div><p class="tdesc">Gesti&#243;n del conocimiento con plugins IA (Smart Connections, Copilot). Vault profesional: casos, biblioteca de prompts, notas interconectadas, protocolos propios.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#128211;</span><div><div class="tn">NotebookLM (Google)</div><div class="tcat">An&#225;lisis de documentos propios</div></div></div><p class="tdesc">Asistente IA sobre tus propios documentos. Sube gu&#237;as, protocolos, art&#237;culos y consulta directamente. Audio Overview: convierte documentos en podcasts de resumen.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#127918;</span><div><div class="tn">Gamma IA</div><div class="tcat">Presentaciones &middot; Informes visuales</div></div></div><p class="tdesc">Presentaciones profesionales completas en menos de 60 segundos desde un texto o prompt. Informes gerenciales, materiales educativos y comunicaciones del cluster. 70M+ usuarios.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#127218;</span><div><div class="tn">Anki + IA</div><div class="tcat">Aprendizaje espaciado</div></div></div><p class="tdesc">Generaci&#243;n autom&#225;tica de tarjetas de memoria desde art&#237;culos y res&#250;menes propios. Plugins de generaci&#243;n IA para CPD eficiente.</p></div>
+</div>
+<div class="tsh"><h3>Automatizaci&#243;n y scribes IA</h3><span>Reducci&#243;n de carga administrativa</span></div>
+<div class="tgrid">
+<div class="tc2"><div class="tt2"><span class="tem">&#128187;</span><div><div class="tn">Claude Code</div><div class="tcat">Automatizaci&#243;n asistida &middot; CLI</div></div></div><p class="tdesc">El participante describe en lenguaje natural; Claude escribe y ejecuta el c&#243;digo. No requiere conocimientos de programaci&#243;n.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#9889;</span><div><div class="tn">ChatGPT Advanced Data Analysis</div><div class="tcat">Datos y reportes autom&#225;ticos</div></div></div><p class="tdesc">An&#225;lisis de datos, gr&#225;ficas e informes desde CSV o Excel sin saber programar.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#128433;&#65039;</span><div><div class="tn">Cowork (Claude)</div><div class="tcat">Automatizaci&#243;n de escritorio</div></div></div><p class="tdesc">Automatiza tareas de escritorio para no desarrolladores: organizaci&#243;n de archivos, extracci&#243;n de datos de documentos, consolidaci&#243;n de informes locales.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#127897;&#65039;</span><div><div class="tn">Nuance DAX / Suki AI</div><div class="tcat">Scribe ambiental</div></div></div><p class="tdesc">Escuchan la consulta y generan documentaci&#243;n cl&#237;nica autom&#225;ticamente. Evidencia de reducci&#243;n de carga de documentaci&#243;n en consulta ambulatoria.</p></div>
+</div>
+<div class="tsh"><h3>Aprendizaje continuo y simulaci&#243;n</h3><span>CPD y actualizaci&#243;n</span></div>
+<div class="tgrid">
+<div class="tc2"><div class="tt2"><span class="tem">&#127919;</span><div><div class="tn">iatroX</div><div class="tcat">Quiz adaptativo &middot; CPD</div></div></div><p class="tdesc">Quiz con retroalimentaci&#243;n IA y repetici&#243;n espaciada adaptativa para desarrollo profesional continuo eficiente.</p></div>
+<div class="tc2"><div class="tt2"><span class="tem">&#129302;</span><div><div class="tn">Simulaci&#243;n con IA</div><div class="tcat">Casos interactivos</div></div></div><p class="tdesc">Claude o ChatGPT para generar escenarios de simulaci&#243;n interactivos. El participante responde y recibe retroalimentaci&#243;n inmediata sobre su razonamiento.</p></div>
+</div>
+</div></section>
+
+<hr class="div">
+<section id="evaluacion"><div class="sw">
+<div class="slabel">Sistema de evaluaci&#243;n</div>
+<h2 class="stitle">Evaluaci&#243;n y Certificaci&#243;n</h2>
+<p class="sintro">La evaluaci&#243;n es formativa y orientada a competencias demostrables. No se eval&#250;a memorizaci&#243;n sino la capacidad de usar IA de forma efectiva, cr&#237;tica y responsable en el contexto real. La certificaci&#243;n se emite bajo el aval acad&#233;mico de UNAB.</p>
+<div class="egrid">
+<div class="ec2"><div class="epct">40%</div><div class="elbl">Ejercicios pr&#225;cticos en sesi&#243;n</div><p class="edesc">Participaci&#243;n activa en talleres de cada m&#243;dulo. Calidad de prompts y outputs. Evaluaci&#243;n por pares y autoevaluaci&#243;n.</p></div>
+<div class="ec2"><div class="epct">25%</div><div class="elbl">Biblioteca de prompts y Vault</div><p class="edesc">Entregable M2: biblioteca de 10 prompts funcionales organizados en Obsidian o equivalente, con contexto de uso.</p></div>
+<div class="ec2"><div class="epct">20%</div><div class="elbl">Hackathon grupal (M4)</div><p class="edesc">Propuesta de soluci&#243;n IA para el cluster: viabilidad, flujo claro, herramientas correctas y consideraci&#243;n de l&#237;mites &#233;ticos.</p></div>
+<div class="ec2"><div class="epct">15%</div><div class="elbl">Carta de compromiso (M5)</div><p class="edesc">Documento de cierre: 3 herramientas a implementar, 1 proceso a mejorar, 1 l&#237;mite &#233;tico a respetar y 1 persona a quien transferir el conocimiento.</p></div>
+</div>
+<div class="notice nt" style="margin-top:1.5rem;"><p><strong>Certificaci&#243;n UNAB &middot; Criterios y seguimiento</strong><br><br>Asistencia m&#237;nima del 80% (20h). Entrega de la biblioteca de prompts. Participaci&#243;n en el hackathon. Firma del compromiso de implementaci&#243;n.<br><br><strong>Certificado:</strong> &ldquo;Curso de Inteligencia Artificial Aplicada al Sector Salud &mdash; 25 horas&rdquo; avalado por la Universidad Aut&#243;noma de Bucaramanga (UNAB), Doctorado en Ingenier&#237;a.<br><br><strong>Seguimiento a 90 d&#237;as:</strong> Sesi&#243;n de retroalimentaci&#243;n de 2h para revisar implementaciones reales, resolver dudas y actualizar herramientas.</p></div>
+</div></section>
+
+<hr class="div">
+<section id="etica"><div class="sw">
+<div class="slabel">Marco de uso responsable</div>
+<h2 class="stitle">IA Responsable en el Sector Salud</h2>
+<p class="sintro">Basado en los principios de <em>autonom&#237;a, beneficencia, no maleficencia y justicia</em>, adaptados al contexto de la IA en salud y al marco legal colombiano. Estos principios atraviesan todo el curso desde la primera sesi&#243;n.</p>
+<div class="etgrid">
+<div class="etcard danger"><h4>&#128683; L&#237;mites que no se cruzan</h4><ul><li>No ingresar datos identificables de pacientes en herramientas IA no certificadas para manejo de datos de salud</li><li>No usar la IA como fuente &#250;nica para decisiones de alta responsabilidad sin verificaci&#243;n profesional</li><li>No presentar outputs de IA como propios sin revisi&#243;n cr&#237;tica en publicaciones o documentos oficiales</li><li>No delegar comunicaci&#243;n de informaci&#243;n sensible al paciente ni consentimiento informado a IA</li><li>No generar documentos m&#233;dico-legales con IA sin revisi&#243;n y validaci&#243;n humana</li></ul></div>
+<div class="etcard warning"><h4>&#9888;&#65039; Usar con criterio y verificaci&#243;n</h4><ul><li>S&#237;ntesis de informaci&#243;n t&#233;cnica compleja: &#250;til como punto de partida, verificar con fuente primaria</li><li>Datos de poblaciones minoritarias o contexto latinoamericano (posible subrepresentaci&#243;n)</li><li>Informaci&#243;n muy reciente: los modelos tienen un corte de conocimiento</li><li>Rendimiento en espa&#241;ol: menor que en ingl&#233;s en modelos de prop&#243;sito general</li><li>C&#225;lculos y datos num&#233;ricos precisos: verificar siempre con fuente original</li></ul></div>
+<div class="etcard safe"><h4>&#10003; Alto valor &middot; Bajo riesgo</h4><ul><li>B&#250;squeda y s&#237;ntesis de literatura cient&#237;fica con verificaci&#243;n de fuentes</li><li>Documentaci&#243;n y res&#250;menes con revisi&#243;n humana antes de finalizar</li><li>Comunicaci&#243;n institucional: informes, correos, actas, comunicados</li><li>An&#225;lisis de indicadores administrativos y de gesti&#243;n</li><li>Materiales de educaci&#243;n para pacientes en lenguaje sencillo</li><li>Aprendizaje continuo: tarjetas, quiz, res&#250;menes de formaci&#243;n</li><li>Escritura acad&#233;mica: borrador, edici&#243;n, estructuraci&#243;n</li><li>Presentaciones institucionales con Gamma IA</li></ul></div>
+<div class="etcard info"><h4>&#9878;&#65039; Marco legal &mdash; Colombia</h4><ul><li>Ley 1581/2012: protecci&#243;n de datos personales (habeas data)</li><li>Ley 23/1981: &#233;tica m&#233;dica &mdash; el profesional responde por sus decisiones</li><li>Resoluci&#243;n 2654/2019 MPS: historia cl&#237;nica electr&#243;nica</li><li>EU AI Act (referencia): clasificaci&#243;n de riesgo de IA en salud</li><li>Gu&#237;a OMS 2021: &#233;tica e integridad de la IA para la salud</li><li>Pol&#237;ticas ICMJE sobre declaraci&#243;n de uso de IA en publicaciones</li></ul></div>
+</div>
+</div></section>
+
+<hr class="div">
+<section id="horario"><div class="sw">
+<div class="slabel">Distribuci&#243;n temporal</div>
+<h2 class="stitle">Resumen del Curso &mdash; 25 Horas</h2>
+<p class="sintro">Propuesta de distribuci&#243;n en 5 jornadas. Adaptable a formato intensivo (2.5 d&#237;as), semi-intensivo (sesiones semanales de 2&#8211;3h) o modular seg&#250;n disponibilidad del cluster.</p>
+<table class="sched">
+<thead><tr><th>Jornada</th><th>M&#243;dulo</th><th>Contenidos clave</th><th>Hrs</th><th>Entregable</th></tr></thead>
+<tbody>
+<tr><td><strong>J1</strong></td><td><span class="mb">M1</span></td><td>C&#243;mo funciona la IA &middot; Tipos en salud &middot; Limitaciones &middot; Desinformaci&#243;n generativa &middot; Comparativa de modelos</td><td><span class="hb">4h</span></td><td>Mapa tipos IA + 3 reglas personales de verificaci&#243;n</td></tr>
+<tr><td><strong>J2</strong></td><td><span class="mb">M2</span></td><td>CRAFT-GT &middot; T&#233;cnicas avanzadas &middot; Custom Instructions &middot; Gamma IA &middot; Documentaci&#243;n profesional &middot; Biblioteca prompts en Obsidian</td><td><span class="hb">5h</span></td><td>Biblioteca de 10 prompts en Obsidian</td></tr>
+<tr><td><strong>J3</strong></td><td><span class="mb">M3a</span></td><td>Consensus &middot; Elicit &middot; Perplexity &middot; OpenEvidence &middot; Glass Health &middot; Obsidian avanzado &middot; NotebookLM &middot; Escritura acad&#233;mica</td><td><span class="hb">4h</span></td><td>Vault configurado + Abstract o presentaci&#243;n Gamma IA</td></tr>
+<tr><td><strong>J4</strong></td><td><span class="mb">M3b+M4a</span></td><td>Informe ejecutivo IA &middot; Imagen y scribes &middot; CPD con IA &middot; Agentes &middot; Claude Code &middot; Codex &middot; Cowork &middot; Flujos de automatizaci&#243;n</td><td><span class="hb">6h</span></td><td>An&#225;lisis de datos con IA + Dise&#241;o de flujo de automatizaci&#243;n</td></tr>
+<tr><td><strong>J5</strong></td><td><span class="mb">M4b+M5</span></td><td>Deep Research &middot; Hackathon grupal &middot; Sesgos &middot; Privacidad &middot; Habeas Data &middot; Marco legal &middot; Compromisos &middot; Cierre</td><td><span class="hb">6h</span></td><td>Propuesta hackathon + Brief de informaci&#243;n + Carta de compromiso IA</td></tr>
+</tbody>
+</table>
+<div class="bal">
+<div class="bi"><div class="bp">30%</div><div class="bl">Teor&#237;a y conceptos<br><small>7.5h</small></div></div>
+<div class="bi"><div class="bp">50%</div><div class="bl">Pr&#225;ctica guiada<br><small>12.5h</small></div></div>
+<div class="bi"><div class="bp">20%</div><div class="bl">Reflexi&#243;n y &#233;tica<br><small>5h</small></div></div>
+</div>
+<div style="margin-top:2.6rem;">
+<div class="slabel">Para el facilitador y los organizadores</div>
+<h3 style="font-family:'Fraunces',serif;font-size:1.18rem;font-weight:600;color:var(--navy);margin-bottom:.38rem;">Recomendaciones de Implementaci&#243;n</h3>
+<div class="g2" style="margin-top:1rem;">
+<div class="card"><div class="cicon">&#128241;</div><h4>Acceso previo</h4><p>Solicitar cuentas en ChatGPT, Claude y Consensus antes de la primera jornada. El facilitador verifica la semana previa.</p></div>
+<div class="card"><div class="cicon">&#128101;</div><h4>Grupos mixtos</h4><p>Combinar cl&#237;nicos con personal administrativo y de enfermer&#237;a. La diversidad enriquece los casos, el hackathon y el aprendizaje colectivo.</p></div>
+<div class="card"><div class="cicon">&#127760;</div><h4>Idioma en prompts</h4><p>Ingl&#233;s para b&#250;squeda de informaci&#243;n t&#233;cnica (mejor rendimiento). Espa&#241;ol para documentaci&#243;n cl&#237;nica e institucional.</p></div>
+<div class="card"><div class="cicon">&#128274;</div><h4>Datos anonimizados</h4><p>Todos los casos cl&#237;nicos usados en ejercicios deben ser ficticios o anonimizados. Protocolo establecido desde la primera sesi&#243;n.</p></div>
+<div class="card"><div class="cicon">&#128202;</div><h4>Test pre/post</h4><p>Test de alfabetizaci&#243;n IA de 15 preguntas al inicio y al final para medir progreso real en competencias.</p></div>
+<div class="card"><div class="cicon">&#128260;</div><h4>Seguimiento 90 d&#237;as</h4><p>Sesi&#243;n de 2h a los 90 d&#237;as: cada participante comparte qu&#233; implement&#243;, qu&#233; dificultades encontr&#243; y qu&#233; aprendi&#243; en la pr&#225;ctica real.</p></div>
+</div>
+</div>
+</div></section>
+
+<hr class="div">
+<div id="perfil" class="psec">
+  <div class="pinner">
+    <div class="pcard">
+      <div class="pav">VS</div>
+      <div class="pname">V&#237;ctor Alfonso Solarte David, PhD.</div>
+      <div class="pttl">Coordinador &middot; Doctorado en Ingenier&#237;a<br>Universidad Aut&#243;noma de Bucaramanga &mdash; UNAB</div>
+      <div class="ptags">
+        <span class="ptag">Medicina regenerativa</span><span class="ptag">Biomateriales</span><span class="ptag">Ingenier&#237;a de tejidos</span><span class="ptag">Longevidad</span><span class="ptag">IA aplicada a salud</span><span class="ptag">Consultor&#237;a estrat&#233;gica</span>
+      </div>
+    </div>
+    <div class="ptxt">
+      <div class="lp">Facilitador del curso</div>
+      <h2>Un puente entre la ciencia, la pr&#225;ctica cl&#237;nica y la tecnolog&#237;a</h2>
+      <p>El Dr. V&#237;ctor Alfonso Solarte David es Coordinador del Doctorado en Ingenier&#237;a de la Universidad Aut&#243;noma de Bucaramanga (UNAB), con investigaci&#243;n activa en medicina regenerativa, biomateriales e ingenier&#237;a de tejidos. Su trabajo en la intersecci&#243;n entre ingenier&#237;a, ciencias de la salud y tecnolog&#237;a lo posiciona como interlocutor natural para tender puentes entre la IA y el sector salud.</p>
+      <p>Su experiencia como gestor acad&#233;mico y su enfoque en la implementaci&#243;n pr&#225;ctica de innovaci&#243;n en contextos institucionales garantizan un curso que equilibra rigor cient&#237;fico con aplicabilidad inmediata. Ha liderado proyectos de investigaci&#243;n internacionales, consultor&#237;a estrat&#233;gica y desarrollo de capacidades en equipos del sector salud en Colombia y la regi&#243;n.</p>
+      <p>Para consultas sobre este programa y otras colaboraciones:</p>
+      <a href="https://victorsolarte.com" target="_blank">&#127760; victorsolarte.com</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>BORRADOR PARA REVISI&#211;N INTERNA</span> &middot; Universidad Aut&#243;noma de Bucaramanga (UNAB) &middot; Doctorado en Ingenier&#237;a<br>
+  Elaborado por: <span>V&#237;ctor Alfonso Solarte David, PhD.</span> &middot; Cluster de Salud &middot; Bucaramanga, Colombia &middot; Junio 2026<br>
+  <span style="opacity:.4;font-size:.70rem;">Propuesta pedag&#243;gica &mdash; Curso IA Sector Salud &mdash; 25 horas &middot; 5 m&#243;dulos &middot; 25+ herramientas &middot; No distribuir sin autorizaci&#243;n</span>
+</footer>
+
+<script>
+document.querySelectorAll('.mhdr').forEach(h=>{h.addEventListener('click',function(e){e.stopPropagation();this.closest('.modulo').classList.toggle('open');});});
+document.querySelectorAll('.ses').forEach(s=>{s.addEventListener('click',function(e){e.stopPropagation();this.classList.toggle('open');});});
+</script>
+</body>
+</html>
